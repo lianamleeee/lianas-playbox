@@ -1,0 +1,14 @@
+{
+  "title": "Liana's Playbox",
+  "icons": {
+    "icon": "/favicon.png?v=star"
+  },
+  "description": "Print Liana’s word searches, card games and board games at home. Find a puzzle to solve on your own or a game to play with friends and family.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

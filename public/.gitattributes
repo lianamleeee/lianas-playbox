@@ -1,0 +1,4 @@
+# Pages needs the actual files from a standard checkout.
+*.png -filter -diff -merge -text
+*.jpg -filter -diff -merge -text
+*.pdf -filter -diff -merge -text
