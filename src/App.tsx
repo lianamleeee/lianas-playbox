@@ -98,7 +98,10 @@ function Intro({ surprise }: { surprise: () => void }) {
             ))}
           </span>
         </h1>
-        <p>Puzzles and games you can print at home. Play on your own or grab a friend!</p>
+        <p>
+          Hi, I’m Liana! I created all these puzzles and games for you to enjoy. Print them at home
+          and play on your own or grab a friend!
+        </p>
         <div className="hero-actions grid grid-cols-2">
           {sections.map(({ href, label, icon }) => (
             <a key={href} href={href} className="press primary-button">
