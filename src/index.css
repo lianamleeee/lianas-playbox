@@ -1,5 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800;900&display=swap');
 @import 'tailwindcss';
+@source not "../public/games/math-jeopardy.html";
 
 :root {
   --ink: #20213d;
@@ -128,9 +129,6 @@
 .search input::placeholder { color: #555974; }
 .find select { font-size: 16px; padding-inline: 12px; }
 .card-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 32px 26px; }
-@media (min-width: 961px) {
-  .card-grid[data-collection="games"] { grid-template-columns: repeat(2,minmax(0,1fr)); max-width: 945px; margin: auto; }
-}
 @media (min-width: 961px) and (max-width: 1199px) {
   .card-grid[data-collection="puzzles"] { grid-template-columns: repeat(2,minmax(0,1fr)); max-width: 880px; margin: auto; }
 }

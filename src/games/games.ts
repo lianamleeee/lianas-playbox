@@ -2,7 +2,7 @@ import type { CoverName } from "../shared/Covers";
 
 type GameFile = { name: string; file: string; pages: number; sizeMb?: number };
 
-export type Game = {
+type GameInfo = {
   id: string;
   title: string;
   kind: string;
@@ -11,13 +11,30 @@ export type Game = {
   color: string;
   cover: CoverName;
   invitation: string;
+};
+
+export type PrintableGame = GameInfo & {
   preview: string;
   previewLabel: string;
   files: GameFile[];
   note?: string;
 };
 
+export type Game = PrintableGame | (GameInfo & { href: string });
+
 export const games: Game[] = [
+  {
+    id: "math-jeopardy",
+    title: "Math Jeopardy",
+    kind: "Play on screen",
+    details: ["1–6 teams", "4 levels", "7 themes"],
+    description:
+      "Play a math quiz on one computer. Choose a level, solve clues and wager points in the final round.",
+    color: "#c9d5ff",
+    cover: "jeopardy",
+    invitation: "Pick a clue and race the clock to score points!",
+    href: `${import.meta.env.BASE_URL}games/math-jeopardy.html`,
+  },
   {
     id: "numbers-play",
     title: "Numbers Play",

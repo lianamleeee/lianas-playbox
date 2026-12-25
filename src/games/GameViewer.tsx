@@ -1,11 +1,11 @@
 import { ActivityDialog } from "../shared/ActivityDialog";
 import { Icon } from "../shared/Icon";
 import { gameFocus } from "../shared/styles";
-import type { Game } from "./games";
+import type { PrintableGame } from "./games";
 
 const gameDir = `${import.meta.env.BASE_URL}games/`;
 
-export function GameViewer({ game, onClose }: { game: Game; onClose: () => void }) {
+export function GameViewer({ game, onClose }: { game: PrintableGame; onClose: () => void }) {
   return (
     <ActivityDialog title={game.title} onClose={onClose}>
       <section className="viewer-intro" style={{ backgroundColor: game.color }}>

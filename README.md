@@ -19,7 +19,7 @@ To publish the current version again, select **Actions → Deploy Playbox to Git
 | --- | --- |
 | `originals/christmas-tree/` (local only) | The six original Decorate the Christmas Tree PDFs |
 | `originals/numbers-play/` (local only) | The original Numbers Play rules and card printouts |
-| [public/games](public/games/) | Game PDFs and preview images used by the website |
+| [public/games](public/games/) | Playable Math Jeopardy, printable games and preview images |
 | [public/puzzles](public/puzzles/) | Word searches and answer keys, each with a PDF and a JPG |
 | [src/games](src/games/) | The game catalog, cards, and download links |
 | [src/puzzles](src/puzzles/) | The puzzle catalog, search, filters, cards, and printable viewer |
@@ -29,7 +29,8 @@ To publish the current version again, select **Actions → Deploy Playbox to Git
 
 ## Updating the collection
 
-- **Games** — Keep the original PDFs in a folder under `originals/`. Put the web copies and preview in `public/games/` and list their filenames in [games.ts](src/games/games.ts).
+- **On-screen games** — [Math Jeopardy](public/games/math-jeopardy.html) is a standalone game that runs entirely in the browser. Its Playbox link returns to `../#games`. Use `import.meta.env.BASE_URL` for the card link in [games.ts](src/games/games.ts) so it also works under GitHub Pages.
+- **Printable games** — Keep the original PDFs in a folder under `originals/`. Put the web copies and preview in `public/games/` and list their filenames in [games.ts](src/games/games.ts).
 - **Puzzles** — Put the PDF and JPG in `public/puzzles/`. Add their paths to [puzzles.ts](src/puzzles/puzzles.ts). Include both answer key files if available.
 
 Everything under `public/` can be downloaded, including the original game and puzzle PDFs and answer keys.

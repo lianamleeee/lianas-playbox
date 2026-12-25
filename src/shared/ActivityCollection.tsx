@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { games, type Game } from "../games/games";
+import { games, type Game, type PrintableGame } from "../games/games";
 import { categories, puzzles, type Puzzle } from "../puzzles/puzzles";
 import { Icon } from "./Icon";
 import { Cover } from "./Covers";
 
-export type Activity = Game | Puzzle;
+type Activity = Game | Puzzle;
+export type PrintableActivity = PrintableGame | Puzzle;
 
 // Alternate the two kinds of activity, keeping new catalog entries discoverable.
 const all: Activity[] = [];
@@ -19,8 +20,15 @@ const collections = [
   { hash: "#games", label: "Games", entries: games },
 ];
 
-function ActivityCard({ item, onOpen }: { item: Activity; onOpen: (item: Activity) => void }) {
-  const game = "files" in item;
+function ActivityCard({
+  item,
+  onOpen,
+}: {
+  item: Activity;
+  onOpen: (item: PrintableActivity) => void;
+}) {
+  const game = "kind" in item;
+  const action = game ? "Explore game" : "See puzzle";
   return (
     <article className="activity-card">
       <div className="card-art" style={{ backgroundColor: item.color }}>
@@ -28,20 +36,30 @@ function ActivityCard({ item, onOpen }: { item: Activity; onOpen: (item: Activit
       </div>
       <div className="card-info flex flex-1 flex-col">
         <div className="card-type flex items-center gap-2">
-          <Icon name={game ? "dice" : "puzzle"} size={18} />
+          <Icon name={"href" in item ? "screen" : game ? "dice" : "puzzle"} size={18} />
           {game ? item.kind : "Word search"}
         </div>
         <h3>{item.title}</h3>
         <p>{item.invitation}</p>
         <div className="card-bottom flex items-center justify-between gap-2">
           <span>{game ? item.details[0] : item.wordCount + " words"}</span>
-          <button
-            className="press card-action"
-            onClick={() => onOpen(item)}
-            aria-label={`${game ? "Explore game" : "See puzzle"} – ${item.title}`}
-          >
-            {game ? "Explore game" : "See puzzle"} <Icon name="arrow" size={18} />
-          </button>
+          {"href" in item ? (
+            <a
+              className="press card-action"
+              href={item.href}
+              aria-label={`Play now – ${item.title}`}
+            >
+              Play now <Icon name="arrow" size={18} />
+            </a>
+          ) : (
+            <button
+              className="press card-action"
+              onClick={() => onOpen(item)}
+              aria-label={`${action} – ${item.title}`}
+            >
+              {action} <Icon name="arrow" size={18} />
+            </button>
+          )}
         </div>
       </div>
     </article>
@@ -53,7 +71,7 @@ export function ActivityCollection({
   onOpen,
 }: {
   hash: string;
-  onOpen: (item: Activity) => void;
+  onOpen: (item: PrintableActivity) => void;
 }) {
   const selected = collections.find((group) => group.hash === hash) ?? collections[0];
   const [category, setCategory] = useState(categories[0]);
@@ -66,8 +84,8 @@ export function ActivityCollection({
 
   const visible = selected.entries.filter((item) => {
     const labels =
-      "files" in item
-        ? [item.kind, ...item.details]
+      "kind" in item
+        ? ["game", item.kind, ...item.details, "href" in item ? "online" : "printable"]
         : ["puzzle", "word search", item.eyebrow, item.category];
     if (selected.hash === "#puzzles" && category !== categories[0] && !labels.includes(category))
       return false;

@@ -278,12 +278,53 @@ function Numbers() {
   );
 }
 
+function Jeopardy() {
+  return (
+    <>
+      <Spark x={41} y={50} color="#fff6ad" />
+      <Spark x={320} y={143} size={0.8} color="#ff91ad" />
+      <Spark x={70} y={155} size={0.6} color="white" />
+      <path strokeWidth="5" d="M303 33v20m-10-10h20M34 101l13 13m0-13-13 13" />
+      <g className="character">
+        <path fill="#8393dc" d="M161 141h38l5 32h-48Z" />
+        <rect x="136" y="169" width="88" height="12" rx="6" fill="#fffaf0" />
+        <rect x="82" y="22" width="196" height="130" rx="18" fill="#fffaf0" />
+        <rect x="92" y="32" width="176" height="99" rx="10" fill="#323079" />
+        <circle cx="180" cy="141" r="4" fill="#6ee8c3" strokeWidth="2" />
+        {[100, 200, 300, 400].map((points, i) => (
+          <g
+            key={points}
+            transform={`translate(${100 + (i % 2) * 83} ${40 + Math.floor(i / 2) * 45})`}
+          >
+            <rect width="77" height="38" rx="6" fill="#4c5ccd" strokeWidth="2.5" />
+            <text
+              x="38"
+              y="28"
+              textAnchor="middle"
+              fontSize="26"
+              fontWeight="900"
+              fill="#ffe071"
+              stroke="none"
+            >
+              {points}
+            </text>
+          </g>
+        ))}
+        <g transform="translate(246 87) rotate(14) scale(.81)">
+          <Star />
+        </g>
+      </g>
+    </>
+  );
+}
+
 const covers = {
   garden: Garden,
   sea: Ocean,
   winter: Winter,
   birthday: Birthday,
   numbers: Numbers,
+  jeopardy: Jeopardy,
   tree: () => <Winter tree />,
 };
 export type CoverName = keyof typeof covers;

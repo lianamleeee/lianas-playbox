@@ -7,6 +7,7 @@ export function Icon({
     | "arrow"
     | "close"
     | "print"
+    | "screen"
     | "puzzle"
     | "dice"
     | "shuffle"
@@ -29,6 +30,12 @@ export function Icon({
     close: (
       <>
         <path d="m6 6 12 12M18 6 6 18" />
+      </>
+    ),
+    screen: (
+      <>
+        <rect x="2" y="3" width="20" height="14" rx="2.5" />
+        <path d="M12 17v4m-4 0h8" />
       </>
     ),
     print: (
